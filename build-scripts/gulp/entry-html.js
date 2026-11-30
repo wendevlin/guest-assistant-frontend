@@ -313,23 +313,52 @@ const GUEST_ASSISTANT_PAGE_ENTRIES = {
   "authorize.html": ["authorize"],
 };
 
+// The guest pages include upstream's head partials by name. When upstream
+// moves a tag to another partial (the viewport meta left _style_base in
+// 2026.12), the merge succeeds and the page silently loses it; without the
+// viewport meta phones render the page at desktop width, zoomed out.
+const REQUIRED_GUEST_HEAD = [
+  ["viewport meta", /<meta[^>]*\bname=["']?viewport["'\s/>]/i],
+];
+
+const checkGuestAssistantPages = (task) => async () => {
+  await task();
+  for (const page of Object.keys(GUEST_ASSISTANT_PAGE_ENTRIES)) {
+    const html = fs.readFileSync(
+      resolve(paths.guestAssistant_output_root, page),
+      "utf8"
+    );
+    for (const [what, pattern] of REQUIRED_GUEST_HEAD) {
+      if (!pattern.test(html)) {
+        throw new Error(
+          `guest-assistant ${page} has no ${what}: check the partials that guest-assistant/src/html/${page}.template includes against src/html/${page}.template`
+        );
+      }
+    }
+  }
+};
+
 gulp.task(
   "gen-pages-guest-assistant-dev",
-  genPagesDevTask(
-    GUEST_ASSISTANT_PAGE_ENTRIES,
-    paths.guestAssistant_dir,
-    paths.guestAssistant_output_root
+  checkGuestAssistantPages(
+    genPagesDevTask(
+      GUEST_ASSISTANT_PAGE_ENTRIES,
+      paths.guestAssistant_dir,
+      paths.guestAssistant_output_root
+    )
   )
 );
 
 gulp.task(
   "gen-pages-guest-assistant-prod",
-  genPagesProdTask(
-    GUEST_ASSISTANT_PAGE_ENTRIES,
-    paths.guestAssistant_dir,
-    paths.guestAssistant_output_root,
-    paths.guestAssistant_output_latest,
-    paths.guestAssistant_output_es5
+  checkGuestAssistantPages(
+    genPagesProdTask(
+      GUEST_ASSISTANT_PAGE_ENTRIES,
+      paths.guestAssistant_dir,
+      paths.guestAssistant_output_root,
+      paths.guestAssistant_output_latest,
+      paths.guestAssistant_output_es5
+    )
   )
 );
 

@@ -1394,9 +1394,10 @@
         "reset_zoom": "Reset zoom",
         "zoom_hint": "Use {modifier} + scroll to zoom",
         "connecting": "Connecting",
-        "stream_info": "Streaming with {type}. Show connection details",
-        "stream_info_connecting": "Connecting to the camera. Show connection details",
-        "stream_info_upgrading": "Streaming with {type}, connecting with {upgrading} in the background. Show connection details"
+        "live": "Live",
+        "unavailable": "[%key:state::default::unavailable%]",
+        "disconnected": "Disconnected",
+        "show_details": "Show connection details"
       },
       "web-rtc-player": {
         "not_supported": "WebRTC is not supported in this browser.",
@@ -2854,6 +2855,11 @@
         "intro": "Home Assistant starts with the connection that works most reliably and switches to a faster one as soon as it is ready.",
         "still_images_only": "This camera has no video stream, so it shows a series of still images.",
         "fallback_in_use": "The video streams of this camera could not be started, so still images are shown instead.",
+        "unavailable": "The camera is unavailable, so no stream can start. It connects again as soon as the camera is back.",
+        "disconnected": {
+          "home_assistant": "The connection to Home Assistant was lost, so the stream stopped. It starts again as soon as Home Assistant is reachable.",
+          "stream_failed": "WebRTC could not connect, and this camera has no other stream to fall back to. The player shows what went wrong."
+        },
         "in_use": "In use",
         "connecting": "Connecting",
         "not_supported_count": "Not supported by this camera ({count})",
@@ -4796,6 +4802,8 @@
             "add": "Add",
             "dismiss": "Dismiss",
             "dismiss_failed": "Couldn't dismiss this meter",
+            "dismiss_all": "Dismiss all",
+            "dismiss_all_failed": "Couldn't dismiss these meters",
             "show_dismissed": "Show dismissed meters ({count})",
             "hide_dismissed": "Hide dismissed meters",
             "dismissed": "Dismissed",
@@ -7356,7 +7364,6 @@
           "description_features": "Access your system away from home. Control your home with Google Home and Alexa.",
           "login": {
             "title": "Home Assistant Link login",
-            "landing_title": "[%key:ui::panel::config::cloud::account::onboarding::ha_cloud_title%]",
             "hero_title": "Tools for your home, support for the Open Home",
             "hero_lead": "The easy, secure, and private way to get more out of Home Assistant, and the simplest way to fund its development.",
             "trial_note": "Try free for a month. No payment information required up front.",
@@ -7608,7 +7615,6 @@
             },
             "remote": {
               "title": "Remote access",
-              "card_title": "Remote connection",
               "connected": "Connected",
               "not_connected": "Not connected",
               "reconnecting": "Not connected. Trying to reconnect.",
@@ -8119,6 +8125,7 @@
           "description": "Manage integrations with services or devices",
           "integration": "integration",
           "discovered": "Discovered",
+          "discovered_devices": "{count} {count, plural,\n one {device}\n other {devices}\n}",
           "manage_discovered": "Manage discovered devices",
           "manage_discovered_description": "Ignore or configure previously discovered devices",
           "disabled": "Disabled",
